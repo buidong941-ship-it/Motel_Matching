@@ -1,3 +1,5 @@
+const NOTIFICATION_API_BASE = 'http://127.0.0.1:3000/api';
+
 // Mở/đóng panel thông báo 
 function toggleNotification(event) {
     event.stopPropagation();
@@ -21,7 +23,7 @@ async function loadNotifications() {
     const list = document.getElementById("notif-list");
 
     try {
-        const res = await fetch(`/api/notifications?user_id=${userId}`);
+        const res = await fetch(`${NOTIFICATION_API_BASE}/notifications?user_id=${userId}`);
         const data = await res.json();
 
         if (data.length === 0) {
@@ -51,14 +53,14 @@ async function loadNotifications() {
 
 // Click vào thông báo → đánh dấu đọc + chuyển trang
 async function handleNotifClick(notifId, postId) {
-    await fetch(`/api/notifications/${notifId}/read`, { method: 'PATCH' });
-    if (postId) window.location.href = `post_detail.html?id=${postId}`;
+    await fetch(`${NOTIFICATION_API_BASE}/notifications/${notifId}/read`, { method: 'PATCH' });
+    if (postId) window.location.href = `posts_detail.html?id=${postId}`;
 }
 
 // Đánh dấu tất cả đã đọc
 async function markAllRead() {
     const userId = localStorage.getItem("userId");
-    await fetch(`/api/notifications/read-all?user_id=${userId}`, { method: 'PATCH' });
+    await fetch(`${NOTIFICATION_API_BASE}/notifications/read-all?user_id=${userId}`, { method: 'PATCH' });
     loadNotifications();
 }
 
@@ -68,7 +70,7 @@ async function loadUnreadCount() {
     if (!userId) return;
 
     try {
-        const res = await fetch(`/api/notifications/unread-count?user_id=${userId}`);
+        const res = await fetch(`${NOTIFICATION_API_BASE}/notifications/unread-count?user_id=${userId}`);
         const data = await res.json();
         const badge = document.getElementById("notif-badge");
         badge.textContent = data.count || '0';

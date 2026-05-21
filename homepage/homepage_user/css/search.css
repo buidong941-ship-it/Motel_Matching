@@ -39,3 +39,13 @@
 .btn-search:hover {
     background: #e0484d;
 }
+
+@media (max-width: 720px) {
+    .search-box {
+        flex-direction: column;
+    }
+
+    .btn-search {
+        min-height: 44px;
+    }
+}

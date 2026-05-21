@@ -22,3 +22,32 @@ bc this way can be rewritten by the user -> dangerous
 chat.js
 polling: it'll send req to server periodically to update message
 chatInput.focus(): automically place the pointer in the chatinput when opening a chat.
+
+
+Things to learn next for this motel forum:
+
+Frontend:
+- UI state matters: loading, empty, error and success states should all be visible to users.
+- Form input must be validated in the browser for feedback, but backend validation is still required.
+- fetch() is the bridge from frontend to API. Check res.ok before trusting response data.
+- Escape user-generated text before inserting it into innerHTML to reduce XSS risk.
+- Keep API contracts stable: if frontend expects contact_id, backend must return contact_id.
+
+Backend:
+- Routes receive HTTP requests, services/business logic decide behavior, DB queries persist data.
+- Use parameterized SQL queries with ? placeholders instead of string-concatenated user input.
+- Use transactions when one action writes multiple tables. Creating a post also writes detail rows and images.
+- Keep DB credentials out of source code. This backend reads DB_HOST, DB_USER, DB_PASSWORD and DB_NAME
+  environment variables, then falls back to local defaults for development.
+- Authentication answers "who are you?". Authorization answers "are you allowed to do this?".
+- Current code still trusts user_id from localStorage/request body. A real version should use login tokens
+  such as JWT/session cookies and middleware that sets req.user before comments, posts and messages are created.
+
+API:
+- Common REST methods: GET reads, POST creates, PATCH updates part of a resource.
+- Common status codes: 200 OK, 201 Created, 400 invalid request, 401 not logged in,
+  403 not allowed, 404 missing resource, 500 server error.
+- Keep endpoint names and response shapes documented. Example:
+  GET /api/posts?post_type=room_for_rent&keyword=Quan%205&price=2m-4m
+  POST /api/posts -> { id, status, message }
+- Test APIs with browser Network tab, Postman/Insomnia or curl before debugging the UI.

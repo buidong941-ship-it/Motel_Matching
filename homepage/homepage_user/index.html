@@ -19,6 +19,7 @@
     <header class="navbar">
         <div class="logo" onclick="window.location.href='./index.html'" style="cursor:pointer;">4D_Trọ.vn</div>
         <div class="user-logged-in">
+            <button class="btn-create-post" onclick="window.location.href='./create_post.html'">Đăng bài</button>
 
             <div class="action-icon" title="Tin nhắn" onclick="toggleMessagePanel(event)">
                 <img src="./img/tin_nhan.png" height="30px">
@@ -130,7 +131,15 @@
     </section>
 
     <section class="recent-posts-section">
-        <h2>Bài đăng mới nhất</h2>
+        <div class="posts-section-head">
+            <div>
+                <h2>Bài đăng mới nhất</h2>
+                <p id="post-result-summary">Đang tải bài đăng phù hợp...</p>
+            </div>
+            <button class="btn-reset-filter" id="btn-reset-filter" onclick="resetSearchFilters()" hidden>
+                Xóa bộ lọc
+            </button>
+        </div>
         <div class="post-grid" id="post-grid">
             <div class="post-card">
                 <img src="https://via.placeholder.com/400x200?text=Phòng+trọ+1" alt="Phòng trọ" class="post-image">

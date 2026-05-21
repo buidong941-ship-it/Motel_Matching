@@ -31,7 +31,7 @@ CREATE TABLE Posts (
     user_id INT,
     title VARCHAR(255) NOT NULL,
     content TEXT,
-    post_type ENUM('find_roommate', 'room_for_rent') NOT NULL,
+    post_type ENUM('find_roommate', 'find_room', 'room_for_rent') NOT NULL,
     status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
@@ -149,3 +149,6 @@ CREATE TABLE Reports (
 
 ALTER TABLE Notifications ADD INDEX idx_user_created (user_id, created_at DESC);
 ALTER TABLE Notifications ADD INDEX idx_user_unread  (user_id, is_read);
+
+-- Database cu can chay dong nay de nhan loai bai "find_room":
+-- ALTER TABLE Posts MODIFY post_type ENUM('find_roommate', 'find_room', 'room_for_rent') NOT NULL;

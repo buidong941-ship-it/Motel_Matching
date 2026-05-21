@@ -29,14 +29,15 @@ document.getElementById('loginForm').addEventListener('submit', async function (
         // Kiểm tra HTTP status code (200-299 là thành công)
         if (res.ok) {
             alert(result.message || "Đăng nhập thành công!");
-            localStorage.setItem('user_id', result.userId);
+            localStorage.setItem('userId', result.userId);
+            localStorage.setItem('username', result.username);
             localStorage.setItem('user_role', result.role);
             
             // Xử lý điều hướng luồng phân quyền dựa vào `role`
             if (result.role === 'admin') {
                 window.location.href = '../../admin/dashboard.html'; // Tới trang Admin
             } else {
-                window.location.href = '../../homepage/index.html'; // Tới trang User
+                window.location.href = '../../homepage/homepage_user/index.html'; // Tới trang User
             }
         } else {
             alert(result.error || "Tên đăng nhập hoặc mật khẩu sai!");

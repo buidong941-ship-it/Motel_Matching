@@ -6,6 +6,26 @@ function searchPosts() {
     const keyword = document.getElementById("searchInput").value.trim();
     const price = document.getElementById("priceFilter").value;
 
-    // TODO: Gọi API tìm kiếm và hiển thị kết quả
-    console.log("Tìm kiếm:", { postType, keyword, price });
+    const params = new URLSearchParams();
+    if (postType) params.set("post_type", postType);
+    if (keyword) params.set("keyword", keyword);
+    if (price) params.set("price", price);
+
+    const query = params.toString();
+    window.history.replaceState({}, "", query ? `?${query}` : window.location.pathname);
+    loadPosts({ postType, keyword, price });
 }
+
+function resetSearchFilters() {
+    document.getElementById("postTypeFilter").value = "";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("priceFilter").value = "";
+    window.history.replaceState({}, "", window.location.pathname);
+    loadPosts({});
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("searchInput")?.addEventListener("keydown", event => {
+        if (event.key === "Enter") searchPosts();
+    });
+});

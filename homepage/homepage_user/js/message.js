@@ -3,6 +3,7 @@
 // ==========================================
 let currentActiveContactId = null;
 let currentContactName = null;
+const MESSAGE_API_BASE = 'http://127.0.0.1:3000/api';
 
 // ==========================================
 // 1. LOAD BADGE TIN NHẮN CHƯA ĐỌC KHI MỞ TRANG
@@ -13,7 +14,7 @@ async function loadMessageBadge() {
     if (!userId) return;
 
     try {
-        const res = await fetch(`/api/messages/unread-count?user_id=${userId}`);
+        const res = await fetch(`${MESSAGE_API_BASE}/messages/unread-count?user_id=${userId}`);
         const data = await res.json();
         const badge = document.getElementById('message-badge');
         if (badge) {
@@ -51,7 +52,7 @@ async function loadConversations() {
     list.innerHTML = '<div class="notif-empty">Đang tải...</div>';
 
     try {
-        const res = await fetch(`/api/conversations?user_id=${userId}`);
+        const res = await fetch(`${MESSAGE_API_BASE}/conversations?user_id=${userId}`);
         if (!res.ok) throw new Error('API error');
         const data = await res.json();
 
@@ -129,7 +130,7 @@ async function loadMessagesForContact(contactId) {
     body.innerHTML = '<div style="text-align:center;color:#aaa;font-size:13px;padding:20px">Đang tải...</div>';
 
     try {
-        const res = await fetch(`/api/messages?user_id=${userId}&contact_id=${contactId}`);
+        const res = await fetch(`${MESSAGE_API_BASE}/messages?user_id=${userId}&contact_id=${contactId}`);
         if (!res.ok) throw new Error('API error');
         const data = await res.json();
 
@@ -191,7 +192,7 @@ async function sendNewMessage() {
 
     // Gọi API lưu vào DB
     try {
-        const res = await fetch('/api/messages', {
+        const res = await fetch(`${MESSAGE_API_BASE}/messages`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

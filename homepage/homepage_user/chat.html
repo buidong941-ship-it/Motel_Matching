@@ -92,18 +92,6 @@
 
             <!-- Input bar -->
             <div class="chat-input-bar" id="chatInputBar" style="display:none;">
-                <label class="btn-attach" for="fileInput" title="Đính kèm ảnh">
-                    📎
-                </label>
-                <input type="file" id="fileInput" accept="image/*" style="display:none;"
-                    onchange="handleFileSelect(event)">
-
-                <!-- Preview ảnh trước khi gửi -->
-                <div class="attachment-preview" id="attachmentPreview" style="display:none;">
-                    <img id="previewImg" src="" alt="">
-                    <button class="btn-remove-attach" onclick="removeAttachment()">✕</button>
-                </div>
-
                 <input type="text" class="chat-input" id="chatInput" placeholder="Nhập tin nhắn..." autocomplete="off">
                 <button class="btn-send" id="btnSend" onclick="sendMessage()">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">

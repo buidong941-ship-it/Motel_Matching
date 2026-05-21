@@ -13,7 +13,7 @@ function logout() {
     localStorage.removeItem("username");
 
     // Chuyển hướng về trang chủ lúc chưa đăng nhập
-    window.location.href = "homepage.html";
+    window.location.href = "../homepage_main/main.html";
 }
 
 // Click ra ngoài thì tự động đóng menu

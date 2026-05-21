@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng bài - 4D_Trọ.vn</title>
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/create_post.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo" onclick="window.location.href='./index.html'" style="cursor:pointer;">4D_Trọ.vn</div>
+        <div class="create-nav-actions">
+            <button class="btn-nav-back" onclick="window.location.href='./index.html'">Về diễn đàn</button>
+            <span class="user-name" id="displayUsername">Tài khoản</span>
+        </div>
+    </header>
+
+    <main class="create-page">
+        <section class="create-intro">
+            <h1>Đăng bài mới</h1>
+            <p>Chọn đúng nhu cầu để người xem lọc được bài của bạn nhanh hơn.</p>
+        </section>
+
+        <form class="post-form" id="post-form">
+            <div class="form-grid">
+                <label class="field field-wide">
+                    <span>Loại bài</span>
+                    <select id="post-type" required>
+                        <option value="room_for_rent">Cho thuê phòng</option>
+                        <option value="find_roommate">Tìm người ở ghép</option>
+                        <option value="find_room">Tìm phòng</option>
+                    </select>
+                </label>
+
+                <label class="field field-wide">
+                    <span>Tiêu đề</span>
+                    <input id="post-title" maxlength="255" required
+                        placeholder="Ví dụ: Phòng gần Đại học Bách Khoa, có máy lạnh">
+                </label>
+
+                <label class="field field-wide">
+                    <span>Mô tả</span>
+                    <textarea id="post-content" required
+                        placeholder="Mô tả chi phí, tiện ích, yêu cầu ở ghép hoặc thời gian cần phòng."></textarea>
+                </label>
+            </div>
+
+            <section class="detail-group" id="room-fields">
+                <h2>Thông tin phòng</h2>
+                <div class="form-grid">
+                    <label class="field">
+                        <span>Giá thuê mỗi tháng</span>
+                        <input id="room-price" type="number" min="0" step="100000" placeholder="3500000">
+                    </label>
+                    <label class="field">
+                        <span>Diện tích m2</span>
+                        <input id="room-area" type="number" min="0" step="0.5" placeholder="25">
+                    </label>
+                    <label class="field field-wide">
+                        <span>Địa chỉ</span>
+                        <input id="room-address" placeholder="144 Trần Phú, Phường 4">
+                    </label>
+                    <label class="field">
+                        <span>Quận / huyện</span>
+                        <input id="room-district" placeholder="Quận 5">
+                    </label>
+                    <label class="field">
+                        <span>Thành phố</span>
+                        <input id="room-city" value="TP.HCM">
+                    </label>
+                    <label class="check-field field-wide">
+                        <input id="room-available" type="checkbox" checked>
+                        <span>Phòng đang còn trống</span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="detail-group" id="need-fields" hidden>
+                <h2>Thông tin nhu cầu</h2>
+                <div class="form-grid">
+                    <label class="field">
+                        <span>Ngân sách mỗi tháng</span>
+                        <input id="need-budget" type="number" min="0" step="100000" placeholder="2500000">
+                    </label>
+                    <label class="field">
+                        <span>Giới tính phù hợp</span>
+                        <select id="need-gender">
+                            <option value="any">Không yêu cầu</option>
+                            <option value="male">Nam</option>
+                            <option value="female">Nữ</option>
+                        </select>
+                    </label>
+                    <label class="field field-wide">
+                        <span>Khu vực mong muốn</span>
+                        <input id="need-location" placeholder="Bình Thạnh, gần tuyến xe buýt">
+                    </label>
+                </div>
+            </section>
+
+            <section class="detail-group">
+                <h2>Ảnh minh họa</h2>
+                <label class="field">
+                    <span>URL ảnh</span>
+                    <input id="image-url" type="url" placeholder="https://...">
+                </label>
+            </section>
+
+            <div class="form-actions">
+                <p class="form-status" id="form-status" aria-live="polite"></p>
+                <button class="btn-submit-post" id="btn-submit-post" type="submit">Gửi bài chờ duyệt</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="./js/create_post.js"></script>
+</body>
+
+</html>

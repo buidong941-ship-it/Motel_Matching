@@ -687,6 +687,16 @@ body {
     font-size: 14px;
 }
 
+.message-placeholder {
+    color: #7b8794;
+    padding: 44px 16px;
+    text-align: center;
+}
+
+.message-placeholder.error {
+    color: #c62828;
+}
+
 /* ── IMAGE LIGHTBOX ── */
 .lightbox-overlay {
     position: fixed;
