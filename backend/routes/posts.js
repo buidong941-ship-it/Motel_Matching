@@ -37,10 +37,9 @@ router.get('/posts', async (req, res) => {
             OR p.content LIKE ?
             OR rd.address LIKE ?
             OR rd.district LIKE ?
-            OR rd.city LIKE ?
             OR rm.preferred_location LIKE ?
         )`);
-        params.push(likeKeyword, likeKeyword, likeKeyword, likeKeyword, likeKeyword, likeKeyword);
+        params.push(likeKeyword, likeKeyword, likeKeyword, likeKeyword, likeKeyword);
     }
 
     if (price === '<2m') {
